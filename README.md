@@ -1,5 +1,7 @@
 # JSProg - Joystick Programmer
 
+**NOTE**: this repository is archived on GitHub, and has been moved to [GitLab](https://gitlab.com/ivaradi/jsprog).
+
 This program can be used to assign various key-presses or mouse movements
 to be executed when you press a button on your joystick or move an axis.
 It is possible to define some controls or combinations thereof as

@@ -6,17 +6,22 @@ apt-get update -y
 
 distribution="${1}"
 
-cd "${DRONE_WORKSPACE}"
+workspace="${CI_PROJECT_DIR:-$(pwd)}"
+target_branch="${CI_DEFAULT_BRANCH:-master}"
 
-git config --global user.email "drone@nowhere.org"
-git config --global user.name "Drone User"
+cd "${workspace}"
+
+commit_id="${CI_COMMIT_SHA:-$(git rev-parse HEAD)}"
+
+git config --global user.email "gitlab-ci@nowhere.org"
+git config --global user.name "GitLab CI"
 
 git submodule update --init
 
-git fetch origin debian/dist/${distribution}/${DRONE_TARGET_BRANCH}
-git checkout origin/debian/dist/${distribution}/${DRONE_TARGET_BRANCH}
+git fetch origin "debian/dist/${distribution}/${target_branch}"
+git checkout "origin/debian/dist/${distribution}/${target_branch}"
 
-git merge ${DRONE_COMMIT} < /dev/null
+git merge "${commit_id}" < /dev/null
 
 export DEBIAN_FRONTEND=noninteractive
 echo "y" | mk-build-deps --install debian/control

@@ -5,7 +5,7 @@ set -e -u
 scriptdir=$(readlink -f $(dirname $0))
 
 usage() {
-    echo "Usage: $0 destdir release <drone-build.sh arguments>"
+    echo "Usage: $0 destdir release <docker-build.sh arguments>"
 }
 
 if test $# -lt 2; then
@@ -24,9 +24,9 @@ image=ivaradi/debian-build:${release}
 workspace=$(mktemp -d)
 trap "rm -rf ${workspace}" EXIT
 
-"${scriptdir}/drone-build.sh" "$@" -w "${workspace}" ${image} /build/run.sh scripts/build debian-binary.sh ${release}
+"${scriptdir}/docker-build.sh" "$@" -w "${workspace}" ${image} /build/run.sh scripts/build debian-binary.sh ${release}
 
 mkdir -p "${destdir}"
 cp "${workspace}/"*.deb "${destdir}"
 
-docker run --rm -v "${workspace}:/drone" ${image} rm -rf /drone/jsprog
+docker run --rm -v "${workspace}:/workspace" ${image} rm -rf /workspace/jsprog

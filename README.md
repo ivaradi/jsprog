@@ -86,3 +86,18 @@ The software can be built after cloning the Git repository as follows:
 1. `./configure`
 1. `make`
 1. `make install`
+
+### Continuous integration
+
+The GitLab CI pipeline builds the native application, binary packages for the
+supported Debian and Ubuntu distributions, and the source packages. The
+packaging branches `debian/dist/<distribution>/master` must be available in the
+GitLab repository.
+
+Signed source packages and uploads to the PPA and OpenSuSE build service
+require the following protected CI/CD variables to be configured in the
+GitLab project:
+
+* `DEBIAN_SECRET_KEY`
+* `DEBIAN_SECRET_IV`
+* `DEBEMAIL`

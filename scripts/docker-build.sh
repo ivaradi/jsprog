@@ -55,4 +55,4 @@ if test -z "${commit_id}"; then
 fi
 git  checkout "${commit_id}" -b "${target_branch}"
 
-docker run --rm -v "${workspace}:/drone" -v "${repodir}:${repodir}:ro" -w "/drone" -e HOME=/drone -e "DRONE_TARGET_BRANCH=${target_branch}" -e "DRONE_COMMIT=${commit_id}" -e "DRONE_WORKSPACE=/drone/jsprog" "${image}" "$@"
+docker run --rm -v "${workspace}:/workspace" -v "${repodir}:${repodir}:ro" -w "/workspace" -e HOME=/workspace -e "CI_DEFAULT_BRANCH=${target_branch}" -e "CI_COMMIT_SHA=${commit_id}" -e "CI_PROJECT_DIR=/workspace/jsprog" -e "DRONE_WORKSPACE=/workspace/jsprog" "${image}" "$@"
